@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-5">
+                    {% if property.photo %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ property.photo) }}"
+                             alt="{{ property.title }}"
+                             class="img-fluid h-100 w-100" style="object-fit:cover; min-height:260px;">
+                    {% else %}
+                        <div class="card-img-placeholder h-100" style="min-height:260px;">
+                            <i class="bi bi-house fs-1"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-7 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="fw-bold mb-2">{{ property.title }}</h4>
+                        <div class="d-flex gap-2 mb-3 flex-wrap">
+                            <span class="badge-price">${{ property.price }}</span>
+                            <span class="badge-type">{{ property.property_type }}</span>
+                        </div>
+                        <p class="text-muted mb-3" style="font-size:0.9rem;">{{ property.description }}</p>
+                        <div class="d-flex gap-4 mb-3 text-muted small">
+                            <span><i class="bi bi-door-open me-1"></i> {{ property.no_of_rooms }} Bedrooms</span>
+                            <span><i class="bi bi-droplet me-1"></i> {{ property.no_of_bathrooms }} Bathrooms</span>
+                        </div>
+                        <p class="text-muted small">
+                            <i class="bi bi-geo-alt me-1"></i> {{ property.location }}
+                        </p>
+                    </div>
+                    <div>
+                        <a href="mailto:" class="btn btn-teal">Email Realtor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

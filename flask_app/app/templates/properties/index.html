@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="fw-bold mb-4">Properties</h1>
+
+{% if properties %}
+<div class="row g-4">
+    {% for prop in properties %}
+    <div class="col-md-4">
+        <div class="card property-card h-100">
+            {% if prop.photo %}
+                <img src="{{ url_for('static', filename='uploads/' ~ prop.photo) }}" alt="{{ prop.title }}">
+            {% else %}
+                <div class="card-img-placeholder">
+                    <i class="bi bi-house fs-1"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h6 class="card-title fw-semibold mb-1">{{ prop.title }}</h6>
+                <p class="text-muted small mb-2">
+                    <i class="bi bi-geo-alt"></i> {{ prop.location }}
+                </p>
+                <span class="badge-price">${{ prop.price }}</span>
+            </div>
+            <div class="card-footer border-0 bg-white pb-3">
+                <a href="{{ url_for('properties.view_property', property_id=prop.id) }}"
+                   class="btn btn-teal w-100">View Property</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-house-x fs-1 d-block mb-3"></i>
+    <p>No properties found. <a href="{{ url_for('properties.create_property') }}">Add one now!</a></p>
+</div>
+{% endif %}
+{% endblock %}

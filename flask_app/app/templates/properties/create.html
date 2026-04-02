@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm rounded-3 p-4">
+            <h2 class="fw-bold mb-4">Add New Property</h2>
+
+            <form method="POST" enctype="multipart/form-data" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label fw-semibold") }}
+                    {{ form.title(class="form-control", placeholder="") }}
+                    {% for error in form.title.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.description.label(class="form-label fw-semibold") }}
+                    {{ form.description(class="form-control", rows=3) }}
+                    {% for error in form.description.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        {{ form.no_of_rooms.label(class="form-label fw-semibold") }}
+                        {{ form.no_of_rooms(class="form-control", value="3") }}
+                        {% for error in form.no_of_rooms.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.no_of_bathrooms.label(class="form-label fw-semibold") }}
+                        {{ form.no_of_bathrooms(class="form-control", value="2") }}
+                        {% for error in form.no_of_bathrooms.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        {{ form.price.label(class="form-label fw-semibold") }}
+                        {{ form.price(class="form-control", placeholder="15,000,000") }}
+                        {% for error in form.price.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.property_type.label(class="form-label fw-semibold") }}
+                        {{ form.property_type(class="form-select") }}
+                        {% for error in form.property_type.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form.location.label(class="form-label fw-semibold") }}
+                    {{ form.location(class="form-control", placeholder="10 Waterloo Rd") }}
+                    {% for error in form.location.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.photo.label(class="form-label fw-semibold") }}
+                    {{ form.photo(class="form-control") }}
+                    {% for error in form.photo.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Property</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
